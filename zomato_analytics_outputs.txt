@@ -1,0 +1,199 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 42
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use zomato_dashboard;
+Database changed
+mysql> SELECT COUNT(RestaurantID) AS total_restaurants
+    -> FROM zomato;
++-------------------+
+| total_restaurants |
++-------------------+
+|              9551 |
++-------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT AVG(rating) AS average_rating
+    -> FROM zomato;
++--------------------+
+| average_rating     |
++--------------------+
+| 2.8912679300596813 |
++--------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT SUM(Votes) AS total_voters
+    -> FROM zomato;
++--------------+
+| total_voters |
++--------------+
+|      1498645 |
++--------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT COUNT(DISTINCT City) AS total_cities
+    -> FROM zomato;
++--------------+
+| total_cities |
++--------------+
+|          141 |
++--------------+
+1 row in set (0.02 sec)
+
+mysql> SELECT COUNT(DISTINCT Country_Name) AS total_countries
+    -> FROM zomato;
++-----------------+
+| total_countries |
++-----------------+
+|              15 |
++-----------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT COUNT(Cuisines) AS total_cuisines
+    -> FROM zomato;
++----------------+
+| total_cuisines |
++----------------+
+|           9542 |
++----------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT
+    ->     Country_Name,
+    ->     COUNT(*) AS restaurant_count
+    -> FROM zomato
+    -> GROUP BY Country_Name
+    -> ORDER BY restaurant_count DESC
+    -> LIMIT 10;
++----------------+------------------+
+| Country_Name   | restaurant_count |
++----------------+------------------+
+| India          |             8652 |
+| United States  |              434 |
+| United Kingdom |               80 |
+| UAE            |               60 |
+| Brazil         |               60 |
+| South Africa   |               60 |
+| New Zealand    |               40 |
+| Turkey         |               34 |
+| Australia      |               24 |
+| Phillipines    |               22 |
++----------------+------------------+
+10 rows in set (0.03 sec)
+
+mysql> SELECT
+    ->     Cuisines,
+    ->     COUNT(*) AS cuisine_count
+    -> FROM zomato
+    -> GROUP BY Cuisines
+    -> ORDER BY cuisine_count DESC
+    -> LIMIT 10;
++--------------------------------+---------------+
+| Cuisines                       | cuisine_count |
++--------------------------------+---------------+
+| North Indian                   |           936 |
+| North Indian, Chinese          |           511 |
+| Fast Food                      |           354 |
+| Chinese                        |           354 |
+| North Indian, Mughlai          |           334 |
+| Cafe                           |           299 |
+| Bakery                         |           218 |
+| North Indian, Mughlai, Chinese |           197 |
+| Bakery, Desserts               |           170 |
+| Street Food                    |           149 |
++--------------------------------+---------------+
+10 rows in set (0.03 sec)
+
+mysql> SELECT
+    ->     City,
+    ->     COUNT(*) AS restaurant_count
+    -> FROM zomato
+    -> GROUP BY City
+    -> ORDER BY restaurant_count DESC
+    -> limit 5 ;
++-----------+------------------+
+| City      | restaurant_count |
++-----------+------------------+
+| New Delhi |             5473 |
+| Gurgaon   |             1118 |
+| Noida     |             1080 |
+| Faridabad |              251 |
+| Ghaziabad |               25 |
++-----------+------------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT `Month Name`,
+    ->     COUNT(*) AS restaurant_count
+    -> FROM zomato
+    -> GROUP BY `Month Name`
+    -> ORDER BY
+    ->     FIELD(`Month Name`,
+    ->         'January','February','March','April','May','June',
+    ->         'July','August','September','October','November','December'
+    ->     );
++------------+------------------+
+| Month Name | restaurant_count |
++------------+------------------+
+| January    |              746 |
+| February   |              745 |
+| March      |              838 |
+| April      |              798 |
+| May        |              780 |
+| June       |              815 |
+| July       |              826 |
+| August     |              796 |
+| September  |              838 |
+| October    |              801 |
+| November   |              779 |
+| December   |              789 |
++------------+------------------+
+12 rows in set (0.02 sec)
+
+mysql> SELECT
+    ->     Quarter,
+    ->     COUNT(*) AS restaurant_count
+    -> FROM zomato
+    -> GROUP BY Quarter
+    -> ORDER BY
+    ->     FIELD(Quarter, 'Q-1','Q-2','Q-3','Q-4');
++---------+------------------+
+| Quarter | restaurant_count |
++---------+------------------+
+| Q-1     |             2329 |
+| Q-2     |             2393 |
+| Q-3     |             2460 |
+| Q-4     |             2369 |
++---------+------------------+
+4 rows in set (0.02 sec)
+
+mysql> SELECT
+    ->     Year,
+    ->     COUNT(*) AS restaurant_count
+    -> FROM zomato
+    -> GROUP BY Year
+    -> ORDER BY Year;
++------+------------------+
+| Year | restaurant_count |
++------+------------------+
+| 2010 |             1080 |
+| 2011 |             1098 |
+| 2012 |             1022 |
+| 2013 |             1061 |
+| 2014 |             1051 |
+| 2015 |             1024 |
+| 2016 |             1027 |
+| 2017 |             1086 |
+| 2018 |             1102 |
++------+------------------+
+9 rows in set (0.01 sec)
+
+mysql>
